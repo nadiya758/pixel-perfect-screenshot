@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The n8n webhook URL is read only in `src/config.ts` from `VITE_N8N_WEBHOOK_URL` (set in `.env`). Why: one place to change it; never hardcode it elsewhere.
+- All webhook calls and response parsing live in `src/services/applicationService.ts`; components never call `fetch`. Why: the n8n response format may change and must be adapted in one place.
+- The browser posts straight to n8n as multipart/form-data (`job_description`, `email`, `resume`); no server functions, database or auth. Why: this is an automation demo with the logic in n8n.
+- Never show a success or "completed" state that the webhook response did not report; unreported steps stay "processing". Why: no simulated results.
+- Field rules live in `src/lib/applicationValidation.ts` with tests in `src/test/application.test.ts`.
