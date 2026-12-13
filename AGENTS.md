@@ -36,3 +36,4 @@ use the editor.
 - The browser posts straight to n8n as multipart/form-data (`job_description`, `email`, `resume`); no server functions, database or auth. Why: this is an automation demo with the logic in n8n.
 - Never show a success or "completed" state that the webhook response did not report; unreported steps stay "processing". Why: no simulated results.
 - Field rules live in `src/lib/applicationValidation.ts` with tests in `src/test/application.test.ts`.
+- `.env` stays committed and out of `.gitignore`; it holds only public `VITE_` values, with `.env.example` as the template. Why: Lovable builds the preview and published site from the repository, and project secrets are not exposed as `VITE_` variables.
